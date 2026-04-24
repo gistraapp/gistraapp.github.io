@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/main.astro';
+import { Calendar, Clock, ArrowLeft } from 'lucide-react';
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title="App Lock Security Flow: Biometrics, PIN Vault, and Lifecycle Re-Lock - Gistra">
+	<article class="py-20 md:py-32">
+		<div class="container mx-auto px-4">
+			<div class="max-w-4xl mx-auto">
+				<a href={`${base}blog`} class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8">
+					<ArrowLeft class="h-4 w-4" />
+					Back to Blog
+				</a>
+				<header class="mb-10">
+					<div class="flex items-center gap-4 text-sm text-muted-foreground mb-4">
+						<span class="inline-flex items-center gap-1"><Calendar class="h-4 w-4" />Jan 18, 2026</span>
+						<span class="inline-flex items-center gap-1"><Clock class="h-4 w-4" />8 min read</span>
+						<span class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary">Security</span>
+					</div>
+					<h1 class="text-4xl md:text-5xl font-bold mb-4">App Lock Security Flow: Biometrics, PIN Vault, and Lifecycle Re-Lock</h1>
+					<p class="text-xl text-muted-foreground">How Gistra balances real device security with practical unlock UX in a local-first app.</p>
+				</header>
+				<div class="max-w-none text-foreground text-[17px] leading-8 space-y-6 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:mt-10 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-7 [&_h3]:mb-3 [&_p]:text-muted-foreground [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:text-muted-foreground [&_li]:mb-2">
+					<h2>Locking is enforced at app scope</h2>
+					<p>Gistra wraps the app in a lock scope that can fully overlay the UI when locked. This prevents partial-screen leaks and keeps lock behavior consistent across routes.</p>
+
+					<h2>Automatic re-lock on background</h2>
+					<p>On app lifecycle pause, lock state is re-enabled when app-lock is turned on. This is critical for mobile contexts where app switching is frequent and often public.</p>
+
+					<h2>Two unlock paths: device auth and PIN</h2>
+					<p>The unlock panel supports device authentication via local auth and also PIN entry as a fallback. This avoids hard dependency on biometric availability while preserving strong default paths.</p>
+					<ul>
+						<li>Biometric/device unlock can be attempted silently at startup when locked.</li>
+						<li>PIN fallback remains available for unsupported or unavailable hardware states.</li>
+						<li>Incorrect PIN attempts fail with immediate user feedback.</li>
+					</ul>
+
+					<h2>PIN storage model: salted SHA-256 in secure storage</h2>
+					<p>Gistra stores only a salted hash of the PIN, never plaintext. A random salt is generated and persisted; verification recomputes hash and compares expected value.</p>
+					<h3>Security implications</h3>
+					<ul>
+						<li>Compromise of one value (salt or hash) is insufficient alone.</li>
+						<li>Plain PIN is not recoverable from stored value.</li>
+						<li>Lock enable/disable state is managed separately from PIN material.</li>
+					</ul>
+
+					<h2>Practical product lesson</h2>
+					<p>Security controls fail when they are too rigid for real usage. Gistra's lock flow keeps enforcement strong (overlay + lifecycle re-lock) while still allowing fast unlock paths that users can tolerate daily.</p>
+				</div>
+			</div>
+		</div>
+	</article>
+</Layout>

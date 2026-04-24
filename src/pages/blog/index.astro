@@ -1,0 +1,216 @@
+---
+import Layout from '../../layouts/main.astro';
+import { ArrowRight, Calendar, Clock } from 'lucide-react';
+
+const blogPosts = [
+	{
+		title: "How Gistra's Local-First Model Protects Your Knowledge",
+		excerpt: "A practical look at how on-device storage, local search, and optional integrations keep your bookmark workflow under your control.",
+		date: "2026-04-19",
+		readTime: "6 min read",
+		category: "Product",
+		slug: "local-first-bookmark-workflow",
+		image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop"
+	},
+	{
+		title: "Getting Started with AI in Gistra",
+		excerpt: "Set up providers, run local models, and use summaries and category suggestions to keep your inbox actionable.",
+		date: "2026-04-11",
+		readTime: "7 min read",
+		category: "Tutorial",
+		slug: "getting-started-with-gistra-ai",
+		image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop"
+	},
+	{
+		title: "Build a Weekly Reading Habit with Queue, Reminders, and Stats",
+		excerpt: "Use queue discipline, reminder scheduling, and reading metrics together to turn saved links into finished reading.",
+		date: "2026-03-29",
+		readTime: "6 min read",
+		category: "Workflow",
+		slug: "reading-habit-with-queue-reminders-stats",
+		image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&h=400&fit=crop"
+	},
+	{
+		title: "Export, Import, and Git Publish: Keeping Your Data Portable",
+		excerpt: "How to create snapshots, move between devices, and publish bookmark archives to your own repositories.",
+		date: "2026-03-14",
+		readTime: "8 min read",
+		category: "Guide",
+		slug: "export-import-and-git-publish",
+		image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=400&fit=crop"
+	},
+	{
+		title: "Local Network Desktop Access: Use Gistra Beyond Your Phone",
+		excerpt: "A practical guide to enabling desktop access over local network while keeping usage bounded to trusted environments.",
+		date: "2026-02-27",
+		readTime: "5 min read",
+		category: "Security",
+		slug: "local-network-desktop-access",
+		image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&h=400&fit=crop"
+	},
+	{
+		title: "Local-First Under the Hood: Drift Migrations and FTS Lifecycle",
+		excerpt: "A deep dive into how Gistra evolves SQLite schema safely and keeps FTS as a rebuildable index rather than a fragile source of truth.",
+		date: "2026-02-13",
+		readTime: "9 min read",
+		category: "Architecture",
+		slug: "local-first-under-the-hood-drift-and-fts",
+		image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=400&fit=crop"
+	},
+	{
+		title: "Search Internals in Gistra: FTS Ranking, Prefix Queries, and Filters",
+		excerpt: "How Gistra builds rich index documents, sanitizes query input, and composes SQL filters for practical bookmark retrieval.",
+		date: "2026-01-31",
+		readTime: "10 min read",
+		category: "Engineering",
+		slug: "search-internals-fts-ranking-and-filters",
+		image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&h=400&fit=crop"
+	},
+	{
+		title: "App Lock Security Flow: Biometrics, PIN Vault, and Lifecycle Re-Lock",
+		excerpt: "Inside Gistra's lock layer: secure PIN hashing, biometric/device unlock, and automatic re-lock when the app backgrounds.",
+		date: "2026-01-18",
+		readTime: "8 min read",
+		category: "Security",
+		slug: "app-lock-security-flow",
+		image: "https://images.unsplash.com/photo-1510511459019-5dda7724fd87?w=800&h=400&fit=crop"
+	},
+	{
+		title: "Reminder Engine Internals: Exact Alarms, Fallbacks, and Action Routing",
+		excerpt: "A technical walkthrough of Gistra's notification scheduling strategy and how reminder actions flow back into app state.",
+		date: "2025-12-30",
+		readTime: "9 min read",
+		category: "Engineering",
+		slug: "reminder-engine-exact-alarms-and-actions",
+		image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&h=400&fit=crop"
+	}
+];
+
+const categories = ["All", "Product", "Tutorial", "Workflow", "Guide", "Architecture", "Engineering", "Security"];
+---
+
+<Layout title="Blog - Gistra">
+	<section class="py-20 md:py-32">
+		<div class="container mx-auto px-4">
+			<div class="text-center space-y-4 mb-16">
+				<h1 class="text-4xl md:text-6xl font-bold">
+					Our{" "}
+					<span class="bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400 bg-clip-text text-transparent">
+						Blog
+					</span>
+				</h1>
+				<p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+					Insights, tutorials, and updates from the Gistra team
+				</p>
+			</div>
+
+			<!-- Category Filter -->
+			<div id="blog-category-filter" class="flex flex-wrap gap-2 justify-center mb-12">
+				{categories.map((category) => (
+					<button
+						type="button"
+						data-category={category}
+						class={`px-4 py-2 rounded-full text-sm font-medium transition-colors border hover:bg-accent ${
+							category === "All" ? "bg-primary text-primary-foreground border-primary" : ""
+						}`}
+					>
+						{category}
+					</button>
+				))}
+			</div>
+
+			<!-- Blog Grid -->
+			<div id="blog-post-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+				{blogPosts.map((post) => (
+					<article
+						class="group rounded-2xl border bg-card overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+						data-post-category={post.category}
+					>
+						<a href={`/blog/${post.slug}`}>
+							<div class="aspect-video overflow-hidden">
+								<img
+									src={post.image}
+									alt={post.title}
+									class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+								/>
+							</div>
+							<div class="p-6">
+								<div class="flex items-center gap-4 text-sm text-muted-foreground mb-3">
+									<span class="inline-flex items-center gap-1">
+										<Calendar class="h-4 w-4" />
+										{new Date(post.date).toLocaleDateString('en-US', {
+											month: 'short',
+											day: 'numeric',
+											year: 'numeric'
+										})}
+									</span>
+									<span class="inline-flex items-center gap-1">
+										<Clock class="h-4 w-4" />
+										{post.readTime}
+									</span>
+								</div>
+								<span class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary mb-3">
+									{post.category}
+								</span>
+								<h2 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
+									{post.title}
+								</h2>
+								<p class="text-muted-foreground mb-4">
+									{post.excerpt}
+								</p>
+								<span class="inline-flex items-center gap-2 text-sm font-medium text-primary group-hover:gap-3 transition-all">
+									Read more
+									<ArrowRight class="h-4 w-4" />
+								</span>
+							</div>
+						</a>
+					</article>
+				))}
+			</div>
+			<p id="blog-empty-state" class="mt-8 text-center text-sm text-muted-foreground hidden">
+				No posts found for this category.
+			</p>
+
+		</div>
+	</section>
+</Layout>
+
+<script is:inline>
+	const filterRoot = document.getElementById('blog-category-filter');
+	const postCards = Array.from(document.querySelectorAll('[data-post-category]'));
+	const emptyState = document.getElementById('blog-empty-state');
+
+	if (filterRoot && postCards.length) {
+		const buttons = Array.from(filterRoot.querySelectorAll('button[data-category]'));
+
+		const setActiveButton = (activeCategory) => {
+			buttons.forEach((button) => {
+				const isActive = button.dataset.category === activeCategory;
+				button.classList.toggle('bg-primary', isActive);
+				button.classList.toggle('text-primary-foreground', isActive);
+				button.classList.toggle('border-primary', isActive);
+			});
+		};
+
+		const applyFilter = (category) => {
+			let visibleCount = 0;
+			postCards.forEach((card) => {
+				const cardCategory = card.getAttribute('data-post-category');
+				const matches = category === 'All' || cardCategory === category;
+				card.style.display = matches ? '' : 'none';
+				if (matches) visibleCount += 1;
+			});
+			if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+			setActiveButton(category);
+		};
+
+		buttons.forEach((button) => {
+			button.addEventListener('click', () => {
+				const category = button.dataset.category || 'All';
+				applyFilter(category);
+			});
+		});
+
+		applyFilter('All');
+	}
+</script>

@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/main.astro';
+import { Calendar, Clock, ArrowLeft } from 'lucide-react';
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title="Export, Import, and Git Publish: Keeping Your Data Portable - Gistra">
+	<article class="py-20 md:py-32">
+		<div class="container mx-auto px-4">
+			<div class="max-w-4xl mx-auto">
+				<a href={`${base}blog`} class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8">
+					<ArrowLeft class="h-4 w-4" />
+					Back to Blog
+				</a>
+				<header class="mb-10">
+					<div class="flex items-center gap-4 text-sm text-muted-foreground mb-4">
+						<span class="inline-flex items-center gap-1"><Calendar class="h-4 w-4" />Apr 24, 2026</span>
+						<span class="inline-flex items-center gap-1"><Clock class="h-4 w-4" />8 min read</span>
+						<span class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary">Guide</span>
+					</div>
+					<h1 class="text-4xl md:text-5xl font-bold mb-4">Export, Import, and Git Publish: Keeping Your Data Portable</h1>
+					<p class="text-xl text-muted-foreground">A portability playbook for moving your reading archive safely across devices and repos.</p>
+				</header>
+				<div class="max-w-none text-foreground text-[17px] leading-8 space-y-6 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:mt-10 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-7 [&_h3]:mb-3 [&_p]:text-muted-foreground [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:text-muted-foreground [&_li]:mb-2">
+					<h2>Create regular snapshots</h2>
+					<p>Export your data on a routine cadence. Snapshot frequency depends on how often your bookmark library changes.</p>
+					<ul>
+						<li>Weekly exports work well for active users.</li>
+						<li>Use milestone exports before major cleanup operations.</li>
+					</ul>
+					<h2>Pick merge or replace on import</h2>
+					<p>Use merge to blend with an existing library, or replace for clean migration. Choose based on whether destination data should be preserved.</p>
+					<h3>When to choose each mode</h3>
+					<ul>
+						<li><strong>Merge:</strong> keep destination data and add missing records.</li>
+						<li><strong>Replace:</strong> reset destination to match source exactly.</li>
+					</ul>
+					<h2>Publish with versioned history</h2>
+					<p>Git-based publish flows let you keep archives in repositories you control, with change history you can audit later.</p>
+					<h2>Validate restore periodically</h2>
+					<p>Backups are only useful when restore works. Run periodic import checks to confirm metadata and categories recover as expected.</p>
+					<h3>Restore checklist</h3>
+					<ul>
+						<li>Spot-check categories, notes, and favorite states.</li>
+						<li>Run a few representative search queries after restore.</li>
+						<li>Confirm reminder data behaves as expected.</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</article>
+</Layout>

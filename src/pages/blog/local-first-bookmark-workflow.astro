@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/main.astro';
+import { Calendar, Clock, ArrowLeft } from 'lucide-react';
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title="How Gistra's Local-First Model Protects Your Knowledge - Gistra">
+	<article class="py-20 md:py-32">
+		<div class="container mx-auto px-4">
+			<div class="max-w-4xl mx-auto">
+				<a href={`${base}blog`} class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8">
+					<ArrowLeft class="h-4 w-4" />
+					Back to Blog
+				</a>
+				<header class="mb-10">
+					<div class="flex items-center gap-4 text-sm text-muted-foreground mb-4">
+						<span class="inline-flex items-center gap-1"><Calendar class="h-4 w-4" />Apr 24, 2026</span>
+						<span class="inline-flex items-center gap-1"><Clock class="h-4 w-4" />6 min read</span>
+						<span class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary">Product</span>
+					</div>
+					<h1 class="text-4xl md:text-5xl font-bold mb-4">How Gistra's Local-First Model Protects Your Knowledge</h1>
+					<p class="text-xl text-muted-foreground">Why local-first matters for bookmark apps and how Gistra keeps core workflows on-device.</p>
+				</header>
+				<div class="max-w-none text-foreground text-[17px] leading-8 space-y-6 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:mt-10 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-7 [&_h3]:mb-3 [&_p]:text-muted-foreground [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:text-muted-foreground [&_li]:mb-2">
+					<h2>What local-first means in practice</h2>
+					<p>In Gistra, your core bookmark data, notes, categories, and queue workflows are designed to run from local storage. That gives you predictable access and reduces dependence on hosted backends for daily use.</p>
+					<ul>
+						<li>Bookmark metadata and notes stay available without requiring a cloud account.</li>
+						<li>Core retrieval and queue actions continue to work even with unstable connectivity.</li>
+						<li>You keep control over when and where to move your data.</li>
+					</ul>
+					<h2>Optional network, not mandatory network</h2>
+					<p>Some capabilities are intentionally optional: AI provider requests, git publishing, and local-network desktop access. You choose when those paths are used.</p>
+					<h3>Why this matters for daily reading</h3>
+					<p>Most "read later" tools fail when they become another account management problem. Gistra keeps the daily capture-organize-find loop local and lightweight, then layers optional integrations only when you need them.</p>
+					<h2>Search that stays close to your data</h2>
+					<p>Gistra's full-text search is built for local retrieval across titles, URLs, notes, previews, and summaries, so finding things remains fast as your inbox grows.</p>
+					<h2>Practical privacy model</h2>
+					<p>Local-first does not mean "never online." It means online calls are explicit decisions. If you enable provider-based AI, those requests follow your configured endpoint; if not, your workflow remains local.</p>
+					<h2>Portable by design</h2>
+					<p>Snapshots with export/import flows help you move data between devices and retain control without lock-in assumptions.</p>
+					<h3>Recommended operating pattern</h3>
+					<ul>
+						<li>Use regular snapshot exports as part of your weekly maintenance.</li>
+						<li>Test import restore on a secondary device periodically.</li>
+						<li>Use git publishing only when you want versioned external archives.</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</article>
+</Layout>

@@ -1,0 +1,185 @@
+---
+import Layout from '../layouts/main.astro';
+import { ScreenshotCarousel } from '@/components/ScreenshotCarousel';
+import { Bot, Shield, Brain, CheckCircle2 } from 'lucide-react';
+import inboxLight from '../../assets/gistra_screenshots/001_inbox_light.png';
+import inboxDark from '../../assets/gistra_screenshots/001_inbox_dark.png';
+import detailLight from '../../assets/gistra_screenshots/002_detail_light.png';
+import detailDark from '../../assets/gistra_screenshots/002_detail_dark.png';
+import aiLight from '../../assets/gistra_screenshots/003_ai_light.png';
+import aiDark from '../../assets/gistra_screenshots/003_ai_dark.png';
+import readingStatsLight from '../../assets/gistra_screenshots/004_reading_stats_light.png';
+import readingStatsDark from '../../assets/gistra_screenshots/004_reading_stats_dark.png';
+import timeStatsLight from '../../assets/gistra_screenshots/005_time_stats_light.png';
+import timeStatsDark from '../../assets/gistra_screenshots/005_time_stats_dark.png';
+import categoriesLight from '../../assets/gistra_screenshots/006_categories_light.png';
+import categoriesDark from '../../assets/gistra_screenshots/006_categories_dark.png';
+
+const showcases = [
+	{
+		title: 'Inbox for saved knowledge',
+		description: 'Capture links, notes, and snippets in one focused queue.',
+		light: inboxLight,
+		dark: inboxDark,
+	},
+	{
+		title: 'Clean detail experience',
+		description: 'Read and revisit your saved content with zero clutter.',
+		light: detailLight,
+		dark: detailDark,
+	},
+	{
+		title: 'AI-powered actions',
+		description: 'Summarize, extract insights, and process information faster.',
+		light: aiLight,
+		dark: aiDark,
+	},
+	{
+		title: 'Reading activity stats',
+		description: 'Track your reading patterns to keep momentum.',
+		light: readingStatsLight,
+		dark: readingStatsDark,
+	},
+	{
+		title: 'Time breakdown analytics',
+		description: 'See where your attention goes and optimize your focus.',
+		light: timeStatsLight,
+		dark: timeStatsDark,
+	},
+	{
+		title: 'Category insights',
+		description: 'Organize and discover your most valuable topics.',
+		light: categoriesLight,
+		dark: categoriesDark,
+	},
+];
+
+const carouselItems = showcases.map((item) => ({
+	title: item.title,
+	description: item.description,
+	lightSrc: item.light.src,
+	darkSrc: item.dark.src,
+}));
+
+const heroItems = carouselItems.slice(0, 3);
+---
+
+<Layout title="Gistra - Stop losing links you meant to read.">
+	<section class="py-20 md:py-28">
+		<div class="container mx-auto px-4">
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+				<div class="max-w-2xl">
+				<h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6">
+					<span class="block bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 dark:from-indigo-400 dark:via-violet-400 dark:to-blue-400 bg-clip-text text-transparent">
+						Stop losing links you meant to read.
+					</span>
+				</h1>
+				<p class="text-lg md:text-xl text-muted-foreground max-w-3xl mb-8">
+					Gistra helps you save links, remember why they mattered, use AI to summarize and organize them, and find them again — privately.
+				</p>
+				<div class="flex flex-wrap items-center gap-3">
+					<a href="#showcase" class="inline-flex items-center justify-center h-11 px-6 rounded-md bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors">
+						Explore screenshots
+					</a>
+					<a href="#features" class="inline-flex items-center justify-center h-11 px-6 rounded-md border bg-background hover:bg-accent hover:text-accent-foreground transition-colors">
+						See core features
+					</a>
+				</div>
+				<div class="mt-8 py-4 md:py-5">
+					<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+						<div>
+							<div class="text-[10px] text-muted-foreground mb-1.5">01</div>
+							<div class="inline-flex items-center gap-2 text-teal-500 mb-2">
+								<Bot class="h-4 w-4" />
+								<span class="text-sm font-semibold text-foreground whitespace-nowrap">Save</span>
+							</div>
+							<p class="text-xs text-muted-foreground leading-snug">Capture links you want to read later.</p>
+						</div>
+						<div>
+							<div class="text-[10px] text-muted-foreground mb-1.5">02</div>
+							<div class="inline-flex items-center gap-2 text-teal-500 mb-2">
+								<Shield class="h-4 w-4" />
+								<span class="text-sm font-semibold text-foreground whitespace-nowrap">Remember</span>
+							</div>
+							<p class="text-xs text-muted-foreground leading-snug">Keep why each link mattered, not just the URL.</p>
+						</div>
+						<div>
+							<div class="text-[10px] text-muted-foreground mb-1.5">03</div>
+							<div class="inline-flex items-center gap-2 text-teal-500 mb-2">
+								<Brain class="h-4 w-4" />
+								<span class="text-sm font-semibold text-foreground whitespace-nowrap">Organize</span>
+							</div>
+							<p class="text-xs text-muted-foreground leading-snug">AI generated summaries and smart categorization keep your inbox useful.</p>
+						</div>
+						<div>
+							<div class="text-[10px] text-muted-foreground mb-1.5">04</div>
+							<div class="inline-flex items-center gap-2 text-teal-500 mb-2">
+								<CheckCircle2 class="h-4 w-4" />
+								<span class="text-sm font-semibold text-foreground whitespace-nowrap">Find</span>
+							</div>
+							<p class="text-xs text-muted-foreground leading-snug">Search and retrieve what you saved, privately.</p>
+						</div>
+					</div>
+				</div>
+				</div>
+				<div class="w-full max-w-xl lg:ml-auto">
+					<ScreenshotCarousel client:only="react" items={heroItems} autoPlayMs={15000} mode="simple" />
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="features" class="pb-20">
+		<div class="container mx-auto px-4">
+			<div class="max-w-3xl mx-auto mb-10 text-center">
+				<h2 class="text-3xl md:text-4xl font-bold mb-4">Local-first and private bookmark app</h2>
+				<p class="text-muted-foreground text-lg">Gistra is a personal knowledge inbox with on-device storage, AI-assisted organization, and tools that help you actually finish what you save.</p>
+			</div>
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+				<div class="rounded-2xl border border-purple-200/70 dark:border-purple-500/20 bg-gradient-to-b from-purple-50/80 to-background dark:from-purple-950/25 dark:to-background p-6">
+					<div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-purple-500/15 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 text-lg font-semibold">
+						1
+					</div>
+					<h3 class="font-semibold text-lg mb-2">Local-first inbox and search</h3>
+					<p class="text-sm text-muted-foreground">Save links from share sheet or manually, keep data on-device, and retrieve everything fast with full-text search across titles, notes, previews, and summaries.</p>
+				</div>
+				<div class="rounded-2xl border border-fuchsia-200/70 dark:border-fuchsia-500/20 bg-gradient-to-b from-fuchsia-50/80 to-background dark:from-fuchsia-950/25 dark:to-background p-6">
+					<div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-fuchsia-500/15 dark:bg-fuchsia-500/20 text-fuchsia-700 dark:text-fuchsia-300 text-lg font-semibold">
+						2
+					</div>
+					<h3 class="font-semibold text-lg mb-2">AI summaries and categorization</h3>
+					<p class="text-sm text-muted-foreground">Bring your own provider, download and use local LLM models on your phone, generate summaries with configurable depth, and keep content organized with smart category suggestions and approvals.</p>
+				</div>
+				<div class="rounded-2xl border border-cyan-200/70 dark:border-cyan-500/20 bg-gradient-to-b from-cyan-50/80 to-background dark:from-cyan-950/25 dark:to-background p-6">
+					<div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-cyan-500/15 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 text-lg font-semibold">
+						3
+					</div>
+					<h3 class="font-semibold text-lg mb-2">Read discipline and portability</h3>
+					<p class="text-sm text-muted-foreground">Use reminders, read-enforcement settings, and reading/time stats to stay consistent, then export/import or publish snapshots to GitHub/GitLab with zero lock-in.</p>
+				</div>
+			</div>
+			<div class="mt-8 text-center">
+				<a href="/features" class="inline-flex items-center justify-center h-10 px-6 rounded-md bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors">
+					See All Features
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section id="showcase" class="pb-24">
+		<div class="container mx-auto px-4">
+			<div class="max-w-3xl mx-auto mb-10 text-center">
+				<h2 class="text-3xl md:text-4xl font-bold mb-4">Product showcase</h2>
+				<p class="text-muted-foreground text-lg">Explore real screens from Gistra: capture, summarize, organize, and revisit your saved knowledge with less friction.</p>
+			</div>
+			<div class="max-w-3xl mx-auto">
+				<ScreenshotCarousel client:only="react" items={carouselItems} autoPlayMs={15000} />
+			</div>
+			<div class="mt-8 text-center">
+				<a href="/features" class="inline-flex items-center justify-center h-10 px-6 rounded-md bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors">
+					See All Features
+				</a>
+			</div>
+		</div>
+	</section>
+</Layout>

@@ -1,0 +1,48 @@
+---
+import Layout from '../../layouts/main.astro';
+import { Calendar, Clock, ArrowLeft } from 'lucide-react';
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title="Local Network Desktop Access: Use Gistra Beyond Your Phone - Gistra">
+	<article class="py-20 md:py-32">
+		<div class="container mx-auto px-4">
+			<div class="max-w-4xl mx-auto">
+				<a href={`${base}blog`} class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8">
+					<ArrowLeft class="h-4 w-4" />
+					Back to Blog
+				</a>
+				<header class="mb-10">
+					<div class="flex items-center gap-4 text-sm text-muted-foreground mb-4">
+						<span class="inline-flex items-center gap-1"><Calendar class="h-4 w-4" />Apr 24, 2026</span>
+						<span class="inline-flex items-center gap-1"><Clock class="h-4 w-4" />5 min read</span>
+						<span class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary">Security</span>
+					</div>
+					<h1 class="text-4xl md:text-5xl font-bold mb-4">Local Network Desktop Access: Use Gistra Beyond Your Phone</h1>
+					<p class="text-xl text-muted-foreground">How to use desktop access over your local network while preserving a private-first setup.</p>
+				</header>
+				<div class="max-w-none text-foreground text-[17px] leading-8 space-y-6 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:mt-10 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-7 [&_h3]:mb-3 [&_p]:text-muted-foreground [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:text-muted-foreground [&_li]:mb-2">
+					<h2>When local network access helps</h2>
+					<p>Desktop access is useful for long-form triage, keyboard-heavy editing, and review sessions where a larger screen improves flow.</p>
+					<ul>
+						<li>Large-screen review for queue cleanup and recategorization.</li>
+						<li>Faster note editing with keyboard-first workflows.</li>
+					</ul>
+					<h2>Keep it inside trusted environments</h2>
+					<p>Use this feature on trusted local networks only. Treat it as a convenience layer, not a public endpoint.</p>
+					<h3>Baseline safety practices</h3>
+					<ul>
+						<li>Avoid exposing access on shared or guest networks.</li>
+						<li>Disable access when not actively using desktop mode.</li>
+					</ul>
+					<h2>Pair with app lock controls</h2>
+					<p>PIN/biometric lock behavior and lock-on-background settings add protection when your device context changes.</p>
+					<h2>Know platform differences</h2>
+					<p>Behavior can vary by platform and runtime permissions. Validate your expected setup on the devices you use most.</p>
+					<h3>Quick verification run</h3>
+					<p>After enabling desktop access, test open/close behavior, lock handling, and local network constraints once so daily use remains predictable.</p>
+				</div>
+			</div>
+		</div>
+	</article>
+</Layout>

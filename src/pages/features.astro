@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/main.astro';
+---
+
+<Layout title="Features - Gistra">
+	<section class="py-20 md:py-28">
+		<div class="container mx-auto px-4">
+			<div class="max-w-4xl mx-auto text-center mb-14">
+				<h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6">
+					Everything Gistra can{" "}
+					<span class="bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400 bg-clip-text text-transparent">
+						do
+					</span>
+				</h1>
+				<p class="text-lg md:text-xl text-muted-foreground">
+					A complete, implementation-backed feature overview for Gistra's local-first
+					bookmark workflow.
+				</p>
+			</div>
+
+			<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+				<div class="rounded-2xl border border-purple-200/70 dark:border-purple-500/20 bg-gradient-to-b from-purple-50/80 to-background dark:from-purple-950/25 dark:to-background p-6">
+					<h2 class="text-xl font-semibold mb-3">Capture and Inbox</h2>
+					<ul class="space-y-2 text-sm text-muted-foreground list-disc pl-5">
+						<li>Save links manually with optional title/category and queue placement.</li>
+						<li>Capture via mobile share flows and route into Inbox quickly.</li>
+						<li>Use Inbox, Queue, Favorites, and card-level quick actions.</li>
+						<li>Mark done/todo, favorite, schedule reminder, share, and delete.</li>
+					</ul>
+				</div>
+
+				<div class="rounded-2xl border border-fuchsia-200/70 dark:border-fuchsia-500/20 bg-gradient-to-b from-fuchsia-50/80 to-background dark:from-fuchsia-950/25 dark:to-background p-6">
+					<h2 class="text-xl font-semibold mb-3">Organization and Retrieval</h2>
+					<ul class="space-y-2 text-sm text-muted-foreground list-disc pl-5">
+						<li>Create, edit, merge, and assign categories across bookmarks.</li>
+						<li>Add notes and keep context about why each link mattered.</li>
+						<li>Use full-text local search across title, URL, notes, previews, and summaries.</li>
+						<li>Filter by todo/done/favorites/queued and rebuild index when needed.</li>
+					</ul>
+				</div>
+
+				<div class="rounded-2xl border border-cyan-200/70 dark:border-cyan-500/20 bg-gradient-to-b from-cyan-50/80 to-background dark:from-cyan-950/25 dark:to-background p-6">
+					<h2 class="text-xl font-semibold mb-3">AI Assistance</h2>
+					<ul class="space-y-2 text-sm text-muted-foreground list-disc pl-5">
+						<li>Bring your own AI provider and keys from Settings.</li>
+						<li>Download and use local LLM models on your phone.</li>
+						<li>Generate summaries and key points for saved content.</li>
+						<li>Use AI-assisted category suggestion and approval flows.</li>
+						<li>Configure depth and defaults for post-save AI actions.</li>
+					</ul>
+				</div>
+
+				<div class="rounded-2xl border border-blue-200/70 dark:border-blue-500/20 bg-gradient-to-b from-blue-50/80 to-background dark:from-blue-950/25 dark:to-background p-6">
+					<h2 class="text-xl font-semibold mb-3">Local Models and Provider Flexibility</h2>
+					<ul class="space-y-2 text-sm text-muted-foreground list-disc pl-5">
+						<li>Configure OpenAI-compatible and major provider endpoints.</li>
+						<li>Manage local model catalog, download, verify, and activation flows.</li>
+						<li>Prefer local or remote execution based on your setup.</li>
+						<li>Keep provider credentials in secure device storage.</li>
+					</ul>
+				</div>
+
+				<div class="rounded-2xl border border-emerald-200/70 dark:border-emerald-500/20 bg-gradient-to-b from-emerald-50/80 to-background dark:from-emerald-950/25 dark:to-background p-6">
+					<h2 class="text-xl font-semibold mb-3">Reminders and Read Discipline</h2>
+					<ul class="space-y-2 text-sm text-muted-foreground list-disc pl-5">
+						<li>Create reminders from bookmark cards or detail screens.</li>
+						<li>Get local notifications with reschedule/snooze flows.</li>
+						<li>Use reminder views to keep reading commitments visible.</li>
+						<li>Adjust read-enforcement and sorting behavior in settings.</li>
+					</ul>
+				</div>
+
+				<div class="rounded-2xl border border-amber-200/70 dark:border-amber-500/20 bg-gradient-to-b from-amber-50/80 to-background dark:from-amber-950/25 dark:to-background p-6">
+					<h2 class="text-xl font-semibold mb-3">Stats and Reading Analytics</h2>
+					<ul class="space-y-2 text-sm text-muted-foreground list-disc pl-5">
+						<li>Track reading stats across done rates and backlog pressure.</li>
+						<li>See time-based reading activity in dedicated time stats views.</li>
+						<li>Use in-app browsing telemetry for local reading-time insights.</li>
+						<li>Switch time format and analysis filters from settings.</li>
+					</ul>
+				</div>
+
+				<div class="rounded-2xl border border-indigo-200/70 dark:border-indigo-500/20 bg-gradient-to-b from-indigo-50/80 to-background dark:from-indigo-950/25 dark:to-background p-6">
+					<h2 class="text-xl font-semibold mb-3">Security and Privacy</h2>
+					<ul class="space-y-2 text-sm text-muted-foreground list-disc pl-5">
+						<li>App lock with PIN and biometric/device authentication support.</li>
+						<li>Local-first storage for your bookmark library and metadata.</li>
+						<li>Secure storage for AI keys and Git credentials.</li>
+						<li>Lock-on-background behavior to protect your workspace.</li>
+					</ul>
+				</div>
+
+				<div class="rounded-2xl border border-teal-200/70 dark:border-teal-500/20 bg-gradient-to-b from-teal-50/80 to-background dark:from-teal-950/25 dark:to-background p-6">
+					<h2 class="text-xl font-semibold mb-3">Portability and Publishing</h2>
+					<ul class="space-y-2 text-sm text-muted-foreground list-disc pl-5">
+						<li>Export/import ZIP snapshots with merge or replace modes.</li>
+						<li>Publish snapshot output to GitHub/GitLab style repositories.</li>
+						<li>Use local network desktop access for same-LAN browsing.</li>
+						<li>Keep your library portable with minimal lock-in.</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="max-w-6xl mx-auto mt-8 rounded-2xl border border-slate-200/70 dark:border-slate-600/30 bg-gradient-to-b from-slate-50/80 to-background dark:from-slate-900/40 dark:to-background p-6">
+				<h2 class="text-xl font-semibold mb-3">More Capabilities</h2>
+				<ul class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2 text-sm text-muted-foreground list-disc pl-5">
+					<li>In-app browser mode with local read-time tracking.</li>
+					<li>Gesture and bookmark display customization in settings.</li>
+					<li>Bulk clean and bulk state operations for fast inbox triage.</li>
+					<li>Read queue capacity and urgency-based sorting controls.</li>
+					<li>Local network desktop access with platform-dependent behavior.</li>
+					<li>Some advanced workflows are available through premium unlock.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+</Layout>

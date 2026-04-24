@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { CommandPalette } from '@/components/CommandPalette';
+import { CookieConsent } from '@/components/CookieConsent';
+import gistraLogo from '../../assets/brand/gistra_logo.png';
+const { title = "Gistra - Save, Read, and Learn Better" } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script is:inline>
+			(() => {
+				try {
+					const storedTheme = localStorage.getItem('theme');
+					const theme = storedTheme === 'dark' ? 'dark' : 'light';
+					const root = document.documentElement;
+					root.classList.toggle('dark', theme === 'dark');
+					root.dataset.theme = theme;
+					root.style.colorScheme = theme;
+				} catch {
+					// Keep light theme if storage is not available.
+				}
+			})();
+		</script>
+		<meta name="description" content="Gistra is a focused reading and knowledge app with light/dark themes, AI assistance, and personal insight dashboards." />
+		<link rel="icon" type="image/png" href={gistraLogo.src} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<Header client:only="react" />
+		<main>
+			<slot />
+		</main>
+		<Footer />
+		<CommandPalette client:only="react" />
+		<CookieConsent client:only="react" />
+	</body>
+</html>
